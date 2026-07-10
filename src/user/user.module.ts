@@ -1,7 +1,8 @@
 import { Module } from "@nestjs/common";
 import { UserService } from "./user.service";
 import { MongooseModule } from "@nestjs/mongoose";
-import { User, UserSchema } from "src/schemas/user.schema";
+import { User, UserSchema } from "../schemas/user.schema";
+import { LoggerService } from "./user.logger";
 
 @Module({
   imports: [
@@ -12,7 +13,7 @@ import { User, UserSchema } from "src/schemas/user.schema";
       },
     ]),
   ],
-  providers: [UserService],
+  providers: [UserService, LoggerService],
   exports: [UserService],
 })
 export class UserModule {}
