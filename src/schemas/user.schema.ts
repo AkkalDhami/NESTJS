@@ -6,16 +6,16 @@ export type UserType = HydratedDocument<User>;
 @Schema()
 export class User {
   @Prop()
-  name: string;
+  name!: string;
 
   @Prop()
-  email: string;
+  email!: string;
 
   @Prop()
-  password: string;
+  password!: string;
 
   @Prop()
-  role: "user" | "admin";
+  role!: "user" | "admin";
 }
 
 export const UserSchema = new mongoose.Schema<UserType>(
@@ -33,7 +33,7 @@ export const UserSchema = new mongoose.Schema<UserType>(
       type: String,
     },
     role: {
-      enum: ["user", "admin"],
+      type: String,
       default: "user",
     },
   },
