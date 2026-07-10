@@ -1,7 +1,7 @@
 import { ConflictException, HttpStatus, Injectable } from "@nestjs/common";
 import { SignupUserDto } from "./dto/signup.dto";
-import { UserService } from "src/user/user.service";
 import bcrypt from "bcryptjs";
+import { UserService } from "../user/user.service";
 
 @Injectable()
 export class AuthService {
@@ -24,14 +24,9 @@ export class AuthService {
     });
     console.log(user);
     return {
-      status: "success",
-      message: "User registered successfully",
-      statusCode: HttpStatus.CREATED,
-      data: {
-        name: user.name,
-        email: user.email,
-        role: user.role,
-      },
+      name: user.name,
+      email: user.email,
+      role: user.role,
     };
   }
 }
