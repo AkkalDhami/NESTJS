@@ -3,16 +3,23 @@ import {
   IsNotEmpty,
   IsString,
   IsStrongPassword,
+  MaxLength,
+  MinLength,
 } from "class-validator";
 
 export class SignupUserDto {
   @IsNotEmpty()
   @IsString()
-  name: string;
-
+  @MinLength(3, {
+    message: "Name must be at least 3 characters long",
+  })
+  @MaxLength(20, {
+    message: "Name must be at most 20 characters long",
+  })
+  name: string | undefined;
   @IsNotEmpty()
   @IsEmail()
-  email: string;
+  email!: string;
 
   @IsString()
   @IsStrongPassword({
@@ -22,6 +29,6 @@ export class SignupUserDto {
     minNumbers: 1,
     minSymbols: 1,
   })
-  password: string;
+  password!: string;
   role?: "user" | "admin";
 }
